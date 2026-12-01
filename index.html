@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#75438f">
-  <title>LEGEMA | Orientación de verificación</title>
+  <title>LEGEMA | Códigos de verificación</title>
   <style>
     :root {
       --purple:#75438f; --deep:#55316c; --lilac:#a978b5;
@@ -59,9 +59,18 @@
       background:linear-gradient(110deg,#d94d91,#8b4b9d);
       box-shadow:0 10px 25px rgba(139,75,157,.23);
     }
-    button:hover { filter:brightness(1.05); }
+    button:hover:not(:disabled) { filter:brightness(1.05); }
+    button:disabled { opacity:.65; cursor:wait; }
     .example { color:#806b88; font-size:clamp(.9rem,2.5vw,1.1rem); line-height:1.6; margin:24px 0 0; }
-    .feedback { display:none; margin-top:18px; color:#654873; line-height:1.5; }
+    .feedback {
+      display:none; margin-top:22px; padding:20px; border-radius:18px;
+      background:#f8eefc; border:1px solid #e2c8ec; color:#382443; line-height:1.55;
+    }
+    .code-box {
+      margin-top:10px; font-size:clamp(1.6rem,5vw,2.4rem); font-weight:900;
+      letter-spacing:.14em; color:#75438f; user-select:all;
+    }
+    .meta { margin-top:8px; font-size:.92rem; color:#6d557a; }
     footer { text-align:center; color:#fff0fa; margin-top:25px; font-size:.85rem; }
     @media(max-width:560px) {
       body { padding:24px 15px 35px; }
@@ -78,35 +87,74 @@
       <p>TU TIENDA STREAMING</p>
     </header>
 
-    <h2>Ayuda con códigos de verificación</h2>
+    <h2>Códigos de verificación</h2>
 
     <p class="intro">
-      Ingresá el correo asociado a tu cuenta para recibir indicaciones generales
-      sobre dónde encontrar el mensaje de verificación.
+      Ingresá el correo de tu cuenta para obtener tu código de verificación
+      de forma automática.
     </p>
 
     <main class="panel">
       <form id="help-form">
         <label for="email">Correo de tu cuenta</label>
         <input id="email" name="email" type="email"
-          placeholder="legema@gmail.com.ar" autocomplete="email" required>
-        <button type="submit">Ver indicaciones</button>
-        <p class="example">Ejemplo de correo: legema@gmail.com.ar. Es solo ilustrativo.</p>
-        <p class="feedback" id="feedback" role="status">
-          Esta página es solo orientativa. Revisá la bandeja de entrada y la carpeta de spam
-          del correo de tu cuenta, o consultá la ayuda oficial del servicio de streaming.
-          No compartas códigos de verificación con nadie.
-        </p>
+          placeholder="legema78@gmail.com" autocomplete="email" required>
+        <button type="submit" id="submit-btn">Obtener código</button>
+        <p class="example">Ingresá el correo habilitado para tu cuenta de streaming.</p>
+        <div class="feedback" id="feedback" role="status"></div>
       </form>
     </main>
 
     <footer>LEGEMA</footer>
   </div>
+
   <script>
-    // El formulario no envía ni guarda datos: solo muestra orientación general.
-    document.getElementById('help-form').addEventListener('submit', function (event) {
+    const API_URL = 'https://backend-codigos-legema.onrender.com/api/codigo';
+
+    const form = document.getElementById('help-form');
+    const emailInput = document.getElementById('email');
+    const submitBtn = document.getElementById('submit-btn');
+    const feedback = document.getElementById('feedback');
+
+    form.addEventListener('submit', async function (event) {
       event.preventDefault();
-      document.getElementById('feedback').style.display = 'block';
+      const email = emailInput.value.trim().toLowerCase();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Buscando código...';
+      feedback.style.display = 'block';
+      feedback.innerHTML = 'Consultando bandeja de entrada...';
+
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+
+        const data = await resp.json();
+
+        if (!resp.ok || !data.ok) {
+          feedback.innerHTML = data.mensaje || 'No se pudo obtener el código.';
+        } else {
+          const fechaStr = data.fecha
+            ? new Date(data.fecha).toLocaleString('es-AR')
+            : '';
+          feedback.innerHTML = `
+            <div><strong>Código encontrado:</strong></div>
+            <div class="code-box">${data.codigo}</div>
+            <div class="meta">
+              ${data.asunto ? `Asunto: ${data.asunto}` : ''}
+              ${fechaStr ? `<br>Recibido: ${fechaStr}` : ''}
+            </div>
+          `;
+        }
+      } catch (err) {
+        feedback.innerHTML = 'No se pudo conectar con el servidor. Si estuvo inactivo, esperá unos segundos y volvé a intentar.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Obtener código';
+      }
     });
   </script>
 </body>

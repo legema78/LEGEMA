@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -10,7 +11,9 @@
       --purple:#75438f; --deep:#55316c; --lilac:#a978b5;
       --pink:#e7a0c7; --pale:#f7d9e9; --ink:#382443;
     }
+
     * { box-sizing:border-box; }
+
     body {
       margin:0; min-height:100vh; padding:28px 18px 48px;
       font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -20,22 +23,35 @@
         radial-gradient(ellipse at 12% 5%,rgba(92,48,120,.96),transparent 54%),
         linear-gradient(145deg,#75438f 0%,#a978b5 54%,#e7a0c7 100%);
     }
+
     .page { width:min(880px,100%); margin:0 auto; }
     .brand { text-align:center; margin:0 0 38px; }
-    .brand h1 { margin:0; font-size:clamp(2.4rem,8vw,4rem); letter-spacing:.18em; font-weight:900; }
-    .brand p { margin:8px 0 0; color:#fceafa; letter-spacing:.08em; }
+
+    .brand h1 {
+      margin:0; font-size:clamp(2.4rem,8vw,4rem);
+      letter-spacing:.18em; font-weight:900;
+    }
+
+    .brand p {
+      margin:8px 0 0; color:#fceafa; letter-spacing:.08em;
+    }
+
     .eyebrow {
       color:#ffd5e7; font-weight:850; letter-spacing:.16em;
       font-size:clamp(.78rem,2.5vw,1.05rem); margin:0 0 22px;
     }
+
     h2 {
       font-size:clamp(2.1rem,7vw,4.3rem); line-height:1.08;
       letter-spacing:-.045em; margin:0; font-weight:850; max-width:800px;
     }
+
     .intro {
-      color:rgba(255,255,255,.88); font-size:clamp(1.05rem,3.3vw,1.55rem);
+      color:rgba(255,255,255,.88);
+      font-size:clamp(1.05rem,3.3vw,1.55rem);
       line-height:1.65; margin:42px 0 36px; max-width:850px;
     }
+
     .panel {
       background:rgba(255,250,255,.92); color:var(--ink);
       border:1px solid rgba(255,255,255,.65); border-radius:28px;
@@ -43,15 +59,26 @@
       box-shadow:0 24px 70px rgba(45,19,59,.25);
       backdrop-filter:blur(12px);
     }
-    label { display:block; font-size:clamp(1.05rem,3vw,1.35rem); font-weight:750; margin:0 0 12px; }
+
+    label {
+      display:block; font-size:clamp(1.05rem,3vw,1.35rem);
+      font-weight:750; margin:0 0 12px;
+    }
+
     input {
       width:100%; min-height:68px; border:2px solid #e2d4e6;
       border-radius:18px; padding:16px 20px; background:#fff;
-      color:#392744; font:inherit; font-size:clamp(1rem,3vw,1.35rem);
-      outline:none;
+      color:#392744; font:inherit;
+      font-size:clamp(1rem,3vw,1.35rem); outline:none;
     }
-    input:focus { border-color:var(--purple); box-shadow:0 0 0 4px rgba(117,67,143,.13); }
+
+    input:focus {
+      border-color:var(--purple);
+      box-shadow:0 0 0 4px rgba(117,67,143,.13);
+    }
+
     input::placeholder { color:#95889c; opacity:1; }
+
     button {
       margin-top:24px; min-height:72px; border:0; border-radius:18px;
       padding:16px 28px; color:white; font:inherit;
@@ -59,19 +86,50 @@
       background:linear-gradient(110deg,#d94d91,#8b4b9d);
       box-shadow:0 10px 25px rgba(139,75,157,.23);
     }
+
     button:hover:not(:disabled) { filter:brightness(1.05); }
     button:disabled { opacity:.65; cursor:wait; }
-    .example { color:#806b88; font-size:clamp(.9rem,2.5vw,1.1rem); line-height:1.6; margin:24px 0 0; }
+
+    .example {
+      color:#806b88; font-size:clamp(.9rem,2.5vw,1.1rem);
+      line-height:1.6; margin:24px 0 0;
+    }
+
     .feedback {
-      display:none; margin-top:22px; padding:20px; border-radius:18px;
-      background:#f8eefc; border:1px solid #e2c8ec; color:#382443; line-height:1.55;
+      display:none; margin-top:22px; padding:20px;
+      border-radius:18px; background:#f8eefc;
+      border:1px solid #e2c8ec; color:#382443; line-height:1.55;
     }
+
     .code-box {
-      margin-top:10px; font-size:clamp(1.6rem,5vw,2.4rem); font-weight:900;
-      letter-spacing:.14em; color:#75438f; user-select:all;
+      margin-top:10px; font-size:clamp(1.6rem,5vw,2.4rem);
+      font-weight:900; letter-spacing:.14em;
+      color:#75438f; user-select:all;
+      overflow-wrap:anywhere;
     }
-    .meta { margin-top:8px; font-size:.92rem; color:#6d557a; }
-    footer { text-align:center; color:#fff0fa; margin-top:25px; font-size:.85rem; }
+
+    .copy-btn {
+      margin-top:18px;
+      min-height:54px;
+      padding:12px 24px;
+      width:100%;
+      font-size:1rem;
+      background:linear-gradient(110deg,#75438f,#a978b5);
+    }
+
+    .copy-btn.copied {
+      background:linear-gradient(110deg,#36865b,#4da878);
+    }
+
+    .meta {
+      margin-top:12px; font-size:.92rem; color:#6d557a;
+    }
+
+    footer {
+      text-align:center; color:#fff0fa;
+      margin-top:25px; font-size:.85rem;
+    }
+
     @media(max-width:560px) {
       body { padding:24px 15px 35px; }
       .brand { margin-bottom:34px; }
@@ -80,8 +138,10 @@
     }
   </style>
 </head>
+
 <body>
   <div class="page">
+
     <header class="brand">
       <h1>LEGEMA</h1>
       <p>TU TIENDA STREAMING</p>
@@ -96,16 +156,33 @@
 
     <main class="panel">
       <form id="help-form">
+
         <label for="email">Correo de tu cuenta</label>
-        <input id="email" name="email" type="email"
-          placeholder="legema@gmail.com.ar" autocomplete="email" required>
-        <button type="submit" id="submit-btn">Obtener código</button>
-        <p class="example">Ejemplo de correo: legema@gmail.com.ar. Es solo ilustrativo.</p>
+
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="legema@gmail.com.ar"
+          autocomplete="email"
+          required
+        >
+
+        <button type="submit" id="submit-btn">
+          Obtener código
+        </button>
+
+        <p class="example">
+          Ejemplo de correo: legema@gmail.com.ar. Es solo ilustrativo.
+        </p>
+
         <div class="feedback" id="feedback" role="status"></div>
+
       </form>
     </main>
 
     <footer>LEGEMA</footer>
+
   </div>
 
   <script>
@@ -118,12 +195,14 @@
 
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
+
       const email = emailInput.value.trim().toLowerCase();
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Buscando código...';
+
       feedback.style.display = 'block';
-      feedback.innerHTML = 'Consultando bandeja de entrada...';
+      feedback.textContent = 'Consultando bandeja de entrada...';
 
       try {
         const resp = await fetch(API_URL, {
@@ -135,27 +214,93 @@
         const data = await resp.json();
 
         if (!resp.ok || !data.ok) {
-          feedback.innerHTML = data.mensaje || 'No se pudo obtener el código.';
+          feedback.textContent =
+            data.mensaje || 'No se pudo obtener el código.';
+
         } else {
           const fechaStr = data.fecha
             ? new Date(data.fecha).toLocaleString('es-AR')
             : '';
+
           feedback.innerHTML = `
             <div><strong>Código encontrado:</strong></div>
-            <div class="code-box">${data.codigo}</div>
+
+            <div class="code-box" id="verification-code"></div>
+
+            <button
+              type="button"
+              class="copy-btn"
+              id="copy-btn"
+            >
+              📋 Copiar código
+            </button>
+
             <div class="meta">
-              ${data.asunto ? `Asunto: ${data.asunto}` : ''}
-              ${fechaStr ? `<br>Recibido: ${fechaStr}` : ''}
+              ${data.asunto ? `Asunto: ${escapeHTML(data.asunto)}` : ''}
+              ${fechaStr ? `<br>Recibido: ${escapeHTML(fechaStr)}` : ''}
             </div>
           `;
+
+          const codeElement =
+            document.getElementById('verification-code');
+
+          codeElement.textContent = String(data.codigo);
+
+          const copyBtn = document.getElementById('copy-btn');
+
+          copyBtn.addEventListener('click', async function () {
+            const codigo = String(data.codigo);
+
+            try {
+              if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(codigo);
+              } else {
+                const temp = document.createElement('textarea');
+                temp.value = codigo;
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.select();
+
+                const copied = document.execCommand('copy');
+                temp.remove();
+
+                if (!copied) throw new Error('No se pudo copiar');
+              }
+
+              this.textContent = '✓ ¡Código copiado!';
+              this.classList.add('copied');
+
+              setTimeout(() => {
+                this.textContent = '📋 Copiar código';
+                this.classList.remove('copied');
+              }, 2000);
+
+            } catch (error) {
+              this.textContent = 'No se pudo copiar';
+            }
+          });
         }
+
       } catch (err) {
-        feedback.innerHTML = 'No se pudo conectar con el servidor. Si estuvo inactivo, esperá unos segundos y volvé a intentar.';
+        feedback.textContent =
+          'No se pudo conectar con el servidor. Si estuvo inactivo, esperá unos segundos y volvé a intentar.';
+
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Obtener código';
       }
     });
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[char]);
+    }
   </script>
 </body>
 </html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d3e5d6">
+  <title>LEGEMA | Códigos de verificación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sage:#5b7f68;
+      --sage-dark:#476753;
+      --sage-soft:#a9c6b0;
+      --sage-pale:#e6f0e7;
+      --pink:#efb4ca;
+      --pink-pale:#fcecf2;
+      --rose:#a8486c;
+      --ink:#33473b;
+      --muted:#5f7266;
+    }
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0; min-height:100vh; min-height:100svh;
+      padding:36px 18px 28px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      font-family:Quicksand,system-ui,-apple-system,"Segoe UI",sans-serif;
+      font-size:1.0625rem; font-weight:500; line-height:1.55;
+      color:var(--ink);
+      background:linear-gradient(170deg,#d3e5d6 0%,#e9f1e6 45%,#fbdfe9 100%);
+    }
+
+    .brand { text-align:center; margin:0 0 76px; }
+    .brand p { margin:0; }
+
+    .brand p:first-child {
+      font-family:"Playfair Display",Georgia,serif;
+      font-size:2.5rem; font-weight:500; line-height:1.15;
+      letter-spacing:.1em; padding-left:.1em; color:var(--sage-dark);
+    }
+
+    .brand p:last-child { margin-top:4px; color:var(--sage-dark); }
+
+    main {
+      position:relative; width:min(440px,100%);
+      padding:84px clamp(24px,7vw,40px) 36px;
+      background:#fffdfc; text-align:center;
+      border-radius:150px 150px 36px 36px;
+      box-shadow:0 20px 50px rgba(71,103,83,.18);
+    }
+
+    .flowers {
+      position:absolute; top:-58px; left:50%;
+      width:230px; height:125px; transform:translateX(-50%);
+    }
+
+    h1 {
+      margin:0; font-family:"Playfair Display",Georgia,serif;
+      font-size:clamp(2rem,9vw,2.5rem); font-style:italic;
+      font-weight:500; line-height:1.12; color:var(--sage-dark);
+    }
+
+    .intro { margin:14px 0 26px; color:var(--muted); text-wrap:pretty; }
+
+    label { display:block; margin:0 0 8px; font-weight:700; }
+
+    input {
+      width:100%; min-height:56px; padding:12px 20px;
+      border:1.5px solid var(--sage-soft); border-radius:28px;
+      background:#fff; color:var(--ink); text-align:center;
+      font:inherit; outline:none;
+      transition:border-color .2s,box-shadow .2s;
+    }
+
+    input::placeholder { color:#6f8176; opacity:1; }
+    input:focus { border-color:var(--sage); box-shadow:0 0 0 4px var(--pink-pale); }
+
+    button {
+      width:100%; min-height:56px; margin-top:14px; padding:12px 24px;
+      border:0; border-radius:28px;
+      background:var(--sage); color:#fff;
+      font:inherit; font-weight:700; cursor:pointer;
+      transition:background .2s;
+    }
+
+    button:hover:not(:disabled) { background:var(--sage-dark); }
+    button:focus-visible { outline:3px solid var(--pink); outline-offset:3px; }
+    button:disabled { background:#6b8375; cursor:wait; }
+
+    .example { margin:16px 0 0; color:var(--muted); font-size:.92rem; text-wrap:balance; }
+
+    .feedback {
+      display:none; margin-top:24px; padding:22px 20px;
+      border-radius:28px; background:var(--sage-pale);
+    }
+
+    .feedback.error { background:var(--pink-pale); color:#8f3657; }
+    .feedback.success { background:var(--pink-pale); }
+
+    .code-box {
+      margin-top:2px; padding-left:.12em;
+      font-size:clamp(2.1rem,10.5vw,2.7rem); line-height:1.25;
+      font-weight:700; letter-spacing:.12em; color:var(--rose);
+      user-select:all; overflow-wrap:anywhere;
+    }
+
+    .copy-btn, .copy-btn:hover:not(:disabled) { background:var(--pink); color:#4f1f33; }
+    .copy-btn:focus-visible { outline-color:var(--sage); }
+    .copy-btn.copied, .copy-btn.copied:hover:not(:disabled) { background:var(--sage); color:#fff; }
+
+    .meta { margin-top:14px; color:#6b5a62; font-size:.92rem; overflow-wrap:anywhere; }
+
+    footer { margin-top:28px; color:var(--sage-dark); font-size:.92rem; }
+
+    @media(prefers-reduced-motion:reduce) {
+      * { transition:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="brand">
+    <p>LEGEMA</p>
+    <p>Tu tienda streaming</p>
+  </header>
+
+  <main>
+    <svg class="flowers" viewBox="0 0 230 125" aria-hidden="true">
+      <defs>
+        <g id="flor">
+          <ellipse cx="0" cy="-13" rx="9.5" ry="13" transform="rotate(0)"/>
+          <ellipse cx="0" cy="-13" rx="9.5" ry="13" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-13" rx="9.5" ry="13" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-13" rx="9.5" ry="13" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-13" rx="9.5" ry="13" transform="rotate(288)"/>
+        </g>
+        <path id="hoja" d="M0 0 C10 -16 32 -18 46 0 C32 14 10 12 0 0Z"/>
+      </defs>
+      <g fill="#8fb39a">
+        <use href="#hoja" transform="translate(72 74) rotate(196) scale(1.25)"/>
+        <use href="#hoja" transform="translate(158 74) rotate(-16) scale(1.25)"/>
+        <use href="#hoja" transform="translate(94 44) rotate(232)"/>
+        <use href="#hoja" transform="translate(136 44) rotate(-52)"/>
+      </g>
+      <g fill="#bdd6c2">
+        <use href="#hoja" transform="translate(76 86) rotate(163)"/>
+        <use href="#hoja" transform="translate(154 86) rotate(17)"/>
+        <use href="#hoja" transform="translate(115 34) rotate(-90) scale(.72)"/>
+      </g>
+      <use href="#flor" transform="translate(70 74) rotate(-14) scale(.95)" fill="#f6cbdb"/>
+      <use href="#flor" transform="translate(160 74) rotate(14) scale(.95)" fill="#f6cbdb"/>
+      <use href="#flor" transform="translate(115 68) scale(1.5)" fill="#eaa3be"/>
+      <g fill="#fff3d6">
+        <circle cx="70" cy="74" r="6"/>
+        <circle cx="160" cy="74" r="6"/>
+        <circle cx="115" cy="68" r="9"/>
+      </g>
+    </svg>
+
+    <h1>Códigos de verificación</h1>
+
+    <p class="intro">
+      Ingresá el correo de tu cuenta para obtener tu código de verificación
+      de forma automática.
+    </p>
+
+    <form id="help-form">
+
+      <label for="email">Correo de tu cuenta</label>
+
+      <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="legema@gmail.com.ar"
+        autocomplete="email"
+        required
+      >
+
+      <button type="submit" id="submit-btn">Obtener código</button>
+
+      <p class="example">
+        Ejemplo de correo: legema@gmail.com.ar. Es solo ilustrativo.
+      </p>
+
+      <div class="feedback" id="feedback" role="status"></div>
+
+    </form>
+  </main>
+
+  <footer>LEGEMA</footer>
+
+  <script>
+    const API_URL = 'https://backend-codigos-legema.onrender.com/api/codigo';
+
+    const form = document.getElementById('help-form');
+    const emailInput = document.getElementById('email');
+    const submitBtn = document.getElementById('submit-btn');
+    const feedback = document.getElementById('feedback');
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+
+      const email = emailInput.value.trim().toLowerCase();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Buscando código...';
+
+      feedback.className = 'feedback';
+      feedback.style.display = 'block';
+      feedback.textContent = 'Consultando bandeja de entrada...';
+
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+
+        const data = await resp.json();
+
+        if (!resp.ok || !data.ok) {
+          feedback.classList.add('error');
+          feedback.textContent =
+            data.mensaje || 'No se pudo obtener el código.';
+
+        } else {
+          const fechaStr = data.fecha
+            ? new Date(data.fecha).toLocaleString('es-AR')
+            : '';
+
+          feedback.classList.add('success');
+          feedback.innerHTML = `
+            <div>Código encontrado</div>
+
+            <div class="code-box" id="verification-code"></div>
+
+            <button type="button" class="copy-btn" id="copy-btn">
+              Copiar código
+            </button>
+
+            <div class="meta">
+              ${data.asunto ? `Asunto: ${escapeHTML(data.asunto)}` : ''}
+              ${fechaStr ? `<br>Recibido: ${escapeHTML(fechaStr)}` : ''}
+            </div>
+          `;
+
+          document.getElementById('verification-code').textContent =
+            String(data.codigo);
+
+          const copyBtn = document.getElementById('copy-btn');
+
+          copyBtn.addEventListener('click', async function () {
+            const codigo = String(data.codigo);
+
+            try {
+              if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(codigo);
+              } else {
+                const temp = document.createElement('textarea');
+                temp.value = codigo;
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.select();
+
+                const copied = document.execCommand('copy');
+                temp.remove();
+
+                if (!copied) throw new Error('No se pudo copiar');
+              }
+
+              this.textContent = '✓ ¡Código copiado!';
+              this.classList.add('copied');
+
+              setTimeout(() => {
+                this.textContent = 'Copiar código';
+                this.classList.remove('copied');
+              }, 2000);
+
+            } catch (error) {
+              this.textContent = 'No se pudo copiar';
+            }
+          });
+        }
+
+      } catch (err) {
+        feedback.classList.add('error');
+        feedback.textContent =
+          'No se pudo conectar con el servidor. Si estuvo inactivo, esperá unos segundos y volvé a intentar.';
+
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Obtener código';
+      }
+    });
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[char]);
+    }
+  </script>
+</body>
+</html>
